@@ -57,16 +57,22 @@ ASSAY_FILTER_MAP = {
     "methylation": "methylation profiling by high throughput sequencing",
 }
 
-# --- NCBI Entrez identity (required etiquette) -------------------------
-ENTREZ_EMAIL = os.environ.get("ENTREZ_EMAIL", "alice.zheng@codeocean.com")
-ENTREZ_API_KEY = os.environ.get("ENTREZ_API_KEY")  # optional, higher rate limit
+# --- NCBI Entrez identity (all optional — no credentials needed) --------
+# GEO/SRA are public; nothing here is required to get results. NCBI just
+# *asks* callers to include an email so they can reach you if your queries
+# cause load. Neither of these needs to be an app-panel parameter — leave
+# them unset and the capsule runs fine.
+ENTREZ_EMAIL = os.environ.get("ENTREZ_EMAIL", "geo-sra-finder@example.com")
+ENTREZ_API_KEY = os.environ.get("ENTREZ_API_KEY")  # optional; raises rate limit
 
 # --- Paths (Code Ocean layout) -----------------------------------------
-DATA_DIR = os.environ.get("CO_DATA_DIR", "../data")
-RESULTS_DIR = os.environ.get("CO_RESULTS_DIR", "../results")
+# /scratch: intermediate cache files (writable temp space, not persisted)
+# /results: final user-visible outputs
+SCRATCH_DIR = os.environ.get("CO_SCRATCH_DIR", "/scratch")
+RESULTS_DIR = os.environ.get("CO_RESULTS_DIR", "/results")
 
-GEO_RAW = os.path.join(DATA_DIR, "geo_series.json")   # cached search results
-LINKED_RAW = os.path.join(DATA_DIR, "linked.json")    # cached SRA/PubMed links
+GEO_RAW = os.path.join(SCRATCH_DIR, "geo_series.json")   # cached search results
+LINKED_RAW = os.path.join(SCRATCH_DIR, "linked.json")    # cached SRA/PubMed links
 
 STUDIES_CSV = os.path.join(RESULTS_DIR, "studies.csv")
 ACCESSIONS_CSV = os.path.join(RESULTS_DIR, "accessions_by_study.csv")

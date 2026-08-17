@@ -1,10 +1,38 @@
 #!/usr/bin/env bash
 # Code Ocean master script — GEO/SRA dataset finder.
-# Searches NCBI GEO for datasets matching the optional parameters, links each
-# to its SRA runs and published paper, and outputs the accession numbers.
-# Cached to /data, so re-runs are deterministic and offline.
+# Searches NCBI GEO for datasets matching the optional App Panel parameters,
+# links each hit to its SRA runs and published paper, and outputs accession
+# numbers to /results. Intermediate cache goes to /scratch.
 set -euo pipefail
 cd "$(dirname "$0")"
+
+# --- Parse named App Panel parameters; export as env vars for config.py ---
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --entrez_email=*)   export ENTREZ_EMAIL="${1#*=}" ;;
+    --entrez_api_key=*) export ENTREZ_API_KEY="${1#*=}" ;;
+    --gene=*)           export GENE="${1#*=}" ;;
+    --cell_type=*)      export CELL_TYPE="${1#*=}" ;;
+    --organism=*)       export ORGANISM="${1#*=}" ;;
+    --tissue=*)         export TISSUE="${1#*=}" ;;
+    --disease=*)        export DISEASE="${1#*=}" ;;
+    --assay_type=*)     export ASSAY_TYPE="${1#*=}" ;;
+    --single_cell=*)
+      val="${1#*=}"
+      # App Panel sends "any" for no filter; map to empty string for config.py
+      [[ "$val" == "any" ]] && export SINGLE_CELL="" || export SINGLE_CELL="$val" ;;
+    --platform=*)       export PLATFORM="${1#*=}" ;;
+    --perturbation=*)   export PERTURBATION="${1#*=}" ;;
+    --keywords=*)       export KEYWORDS="${1#*=}" ;;
+    --min_samples=*)    export MIN_SAMPLES="${1#*=}" ;;
+    --date_min=*)       export DATE_MIN="${1#*=}" ;;
+    --date_max=*)       export DATE_MAX="${1#*=}" ;;
+    --max_records=*)    export MAX_RECORDS="${1#*=}" ;;
+    --link_sra=*)       export LINK_SRA="${1#*=}" ;;
+    *) echo "Unknown argument: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
 
 echo "=== 1. Search GEO ==="
 python search_geo.py
@@ -15,5 +43,5 @@ python link_accessions.py
 echo "=== 3. Dashboard ==="
 python report.py
 
-echo "=== Done. Open /results/index.html; paste /results/all_accessions.txt"
+echo "=== Done. Results in /results/index.html — paste /results/all_accessions.txt"
 echo "    into the download-automation capsule. ==="

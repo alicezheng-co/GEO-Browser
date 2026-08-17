@@ -207,7 +207,7 @@ def main():
             linked = json.load(f)
     else:
         linked = build_links(series)
-        os.makedirs(config.DATA_DIR, exist_ok=True)
+        os.makedirs(config.SCRATCH_DIR, exist_ok=True)
         with open(config.LINKED_RAW, "w") as f:
             json.dump(linked, f, indent=2)
     write_outputs(linked)

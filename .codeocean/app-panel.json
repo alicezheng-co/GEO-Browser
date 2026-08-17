@@ -1,0 +1,164 @@
+{
+	"version": 1,
+	"general": {
+		"title": "GEO / SRA Dataset Finder",
+		"instructions": "Search NCBI GEO for datasets. All fields are optional — leave blank to skip a filter."
+	},
+	"categories": [
+		{
+			"id": "ncbi",
+			"name": "NCBI Settings"
+		},
+		{
+			"id": "biology",
+			"name": "Biological Filters"
+		},
+		{
+			"id": "experiment",
+			"name": "Experimental Filters"
+		},
+		{
+			"id": "filters",
+			"name": "Result Filters"
+		}
+	],
+	"parameters": [
+		{
+			"id": "oGDJJEMdva5bpEbU",
+			"category": "ncbi",
+			"name": "Entrez Email",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "wHNQVCvMhq2geKi1",
+			"category": "ncbi",
+			"name": "Entrez API Key",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "a5tM6Ec8qi2pyMHn",
+			"category": "biology",
+			"name": "Organism",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "lv9IIJpk0pLxpKEu",
+			"category": "biology",
+			"name": "Gene",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "1w1R3sHc1r4BCsgp",
+			"category": "biology",
+			"name": "Cell Type",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "rHnn0Axso4G6plNS",
+			"category": "biology",
+			"name": "Tissue",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "qZxYh2vXIs4TulHJ",
+			"category": "biology",
+			"name": "Disease",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "KH2cReTN5n1JFW8A",
+			"category": "experiment",
+			"name": "Assay Type",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "9VcXGfACGOLAvGbF",
+			"category": "experiment",
+			"name": "Single Cell / Bulk",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "any",
+			"extra_data": [
+				"any",
+				"single",
+				"bulk"
+			]
+		},
+		{
+			"id": "4OGJToatocKDzVkP",
+			"category": "experiment",
+			"name": "Platform",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "06m8apwu7CwOmMQT",
+			"category": "experiment",
+			"name": "Perturbation",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "C9vzhECLeJcFdSaY",
+			"category": "experiment",
+			"name": "Keywords",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "4OxiWX8FNGUJSgM8",
+			"category": "filters",
+			"name": "Min Samples",
+			"type": "text",
+			"value_type": "number",
+			"default_value": "0"
+		},
+		{
+			"id": "Gz8VO1WALh76s3U9",
+			"category": "filters",
+			"name": "Date Min (YYYY or YYYY/MM/DD)",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "jLmNTJ0Q40n6gQEA",
+			"category": "filters",
+			"name": "Date Max (YYYY or YYYY/MM/DD)",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "PU8kytEbj77j63d1",
+			"category": "filters",
+			"name": "Max Records",
+			"type": "text",
+			"value_type": "number",
+			"default_value": "100"
+		},
+		{
+			"id": "pb6V01O5uUhzc7tW",
+			"category": "filters",
+			"name": "Link SRA",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "true",
+			"extra_data": [
+				"true",
+				"false"
+			]
+		}
+	],
+	"results": [
+		{
+			"file_name": "index.html"
+		}
+	]
+}

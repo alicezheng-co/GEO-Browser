@@ -114,7 +114,7 @@ def post_filter(series):
 
 
 def main():
-    os.makedirs(config.DATA_DIR, exist_ok=True)
+    os.makedirs(config.SCRATCH_DIR, exist_ok=True)
     if os.path.exists(config.GEO_RAW):
         print(f"[search_geo] cache hit: {config.GEO_RAW} (delete to refresh)")
         return

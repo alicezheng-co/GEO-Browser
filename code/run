@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Code Ocean master script — GEO/SRA dataset finder.
+# Searches NCBI GEO for datasets matching the optional parameters, links each
+# to its SRA runs and published paper, and outputs the accession numbers.
+# Cached to /data, so re-runs are deterministic and offline.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+echo "=== 1. Search GEO ==="
+python search_geo.py
+
+echo "=== 2. Link SRA + papers, extract accessions ==="
+python link_accessions.py
+
+echo "=== 3. Dashboard ==="
+python report.py
+
+echo "=== Done. Open /results/index.html; paste /results/all_accessions.txt"
+echo "    into the download-automation capsule. ==="
